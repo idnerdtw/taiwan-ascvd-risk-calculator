@@ -538,7 +538,7 @@ body.doctor-mode .footer .orgs { display: block; }
 
     <div class="btn-row">
       <button class="btn btn-secondary" onclick="goStep(1)">← 上一步</button>
-      <button class="btn btn-submit" onclick="evaluate()">🔍 評估風險</button>
+      <button class="btn btn-submit" onclick="assessRisk()">🔍 評估風險</button>
     </div>
   </div>
 
@@ -802,7 +802,7 @@ function getPathway(riskKey) {
   ]};
 }
 
-function evaluate() {
+function assessRisk() {
   updateAgeRisk();
   var riskKey = classify();
   var risk = RISKS[riskKey];
