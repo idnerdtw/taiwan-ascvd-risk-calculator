@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ASCVD 風險評估｜2025 台灣血脂管理臨床路徑共識</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #2C3E50;
+  --beige: #F9F8F4;
+  --green: #95B4A7;
+  --blue: #9CB4D4;
+  --coral: #DE8A82;
+  --gold: #DDC38F;
+  --steel: #B0BEC5;
+  --navy-10: #2c3e5019;
+  --green-light: #95b4a71a;
+  --green-mid: #95b4a744;
+  --blue-light: #9cb4d41a;
+  --blue-mid: #9cb4d444;
+  --coral-light: #de8a821a;
+  --coral-mid: #de8a8244;
+  --gold-light: #ddc38f1a;
+  --gold-mid: #ddc38f55;
+  --steel-light: #b0bec51a;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 12px rgba(44,62,80,0.06);
+  --font-display: 'Noto Serif TC', serif;
+  --font-body: 'Noto Sans TC', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  background: var(--beige);
+  color: var(--navy);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+.app-wrap { max-width: 520px; margin: 0 auto; padding: 0 20px 60px; }
+
+/* Header */
+.header { text-align: center; padding: 32px 0 20px; }
+.header::after {
+  content: ''; display: block; width: 48px; height: 3px;
+  background: var(--green); border-radius: 2px; margin: 16px auto 0;
+}
+.header-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--navy); color: var(--beige);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 14px;
+}
+.header h1 {
+  font-family: var(--font-display); font-size: 26px;
+  font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 6px;
+}
+.header .subtitle { font-size: 13px; color: var(--steel); }
+
+/* Mode Toggle */
+.mode-toggle-wrap { display: flex; justify-content: center; margin: 16px 0 8px; }
+.mode-toggle {
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mode-toggle .label { font-size: 13px; font-weight: 500; color: var(--steel); transition: color 0.3s; }
+.mode-toggle .label.active { color: var(--navy); font-weight: 700; }
+.toggle-track {
+  width: 52px; height: 28px; border-radius: 14px;
+  background: var(--steel); position: relative; transition: background 0.3s;
+}
+.toggle-track.on { background: var(--blue); }
+.toggle-knob {
+  width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  position: absolute; top: 3px; left: 3px;
+  transition: left 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.toggle-track.on .toggle-knob { left: 27px; }
+
+/* Disclaimer */
+.disclaimer {
+  background: var(--gold-light); border: 1.5px solid var(--gold);
+  border-radius: var(--radius-sm); padding: 12px 16px;
+  font-size: 12.5px; line-height: 1.6; color: var(--navy);
+  margin-bottom: 20px; display: flex; gap: 8px; align-items: flex-start;
+}
+.disclaimer .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* Risk Bar */
+.risk-bar { display: flex; gap: 4px; margin-bottom: 24px; }
+.risk-bar-item {
+  flex: 1; text-align: center; padding: 8px 2px;
+  border-radius: 8px; border: 1.5px solid transparent; transition: all 0.4s;
+}
+.risk-bar-item .rlabel { font-size: 10px; font-weight: 700; line-height: 1.2; }
+.risk-bar-item .rval { font-size: 16px; font-weight: 900; font-family: var(--font-display); margin-top: 2px; }
+.risk-bar-item .runit { font-size: 8px; opacity: 0.7; }
+.risk-bar-item.low   { background: var(--green-light); color: #5a8a73; }
+.risk-bar-item.mod   { background: var(--gold-light); color: #a08840; }
+.risk-bar-item.high  { background: var(--coral-light); color: #b86a62; }
+.risk-bar-item.vhigh { background: var(--coral-mid); color: #a04a42; }
+.risk-bar-item.ext   { background: #de8a8233; color: #8b3a33; border-color: var(--coral); }
+.risk-bar-item.active-result {
+  transform: scale(1.08); box-shadow: 0 4px 16px rgba(44,62,80,0.12); border-color: var(--navy);
+}
+
+/* Card */
+.card {
+  background: #fff; border-radius: var(--radius); padding: 24px;
+  margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid #e8e6e0;
+  animation: slideUp 0.45s ease-out both;
+}
+.card-title { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.card-title .bar { width: 4px; height: 22px; border-radius: 2px; flex-shrink: 0; }
+.card-title h2 { font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.card-title .en { font-family: var(--font-body); font-size: 11px; color: var(--steel); font-weight: 400; margin-left: 4px; }
+
+/* Gender */
+.gender-row { display: flex; gap: 10px; margin-bottom: 18px; }
+.gender-btn {
+  flex: 1; padding: 12px; border-radius: var(--radius-sm);
+  border: 2px solid #e8e6e0; background: #fff; text-align: center;
+  font-size: 15px; font-weight: 600; font-family: var(--font-body);
+  color: var(--navy); cursor: pointer; transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.gender-btn:hover { border-color: var(--steel); }
+.gender-btn.selected { border-color: var(--blue); background: var(--blue-light); }
+.gender-btn .gicon { font-size: 20px; }
+
+/* Slider */
+.slider-group { margin-bottom: 18px; }
+.slider-group:last-child { margin-bottom: 0; }
+.slider-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.slider-label .name { font-size: 13.5px; font-weight: 600; }
+.slider-label .req { color: var(--coral); font-size: 13px; margin-left: 2px; }
+.slider-label .opt { color: var(--steel); font-size: 11px; margin-left: 4px; }
+.slider-value-wrap { display: flex; align-items: center; gap: 6px; }
+.slider-value-input {
+  width: 68px; text-align: center; font-size: 18px; font-weight: 700;
+  font-family: var(--font-display); color: var(--navy);
+  border: 1.5px solid #ddd; border-radius: 8px; padding: 4px 6px;
+  background: var(--beige); outline: none; transition: border-color 0.2s;
+  -moz-appearance: textfield;
+}
+.slider-value-input::-webkit-outer-spin-button,
+.slider-value-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.slider-value-input:focus { border-color: var(--blue); }
+.slider-unit { font-size: 12px; color: var(--steel); font-weight: 500; }
+
+.range-wrap { position: relative; height: 36px; display: flex; align-items: center; }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+  border-radius: 3px; outline: none; cursor: pointer;
+}
+input[type="range"].lipid-range { background: linear-gradient(to right, var(--green), var(--gold), var(--coral)); }
+input[type="range"].age-range { background: linear-gradient(to right, var(--blue), var(--steel), var(--gold)); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--navy);
+  box-shadow: 0 2px 8px rgba(44,62,80,0.18); cursor: grab; transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.15); cursor: grabbing; }
+input[type="range"]::-moz-range-thumb {
+  width: 26px; height: 26px; border-radius: 50%; background: #fff;
+  border: 3px solid var(--navy); box-shadow: 0 2px 8px rgba(44,62,80,0.18); cursor: grab;
+}
+.range-ticks { display: flex; justify-content: space-between; padding: 0 2px; margin-top: -2px; }
+.range-ticks span { font-size: 10px; color: var(--steel); }
+
+/* Auto pill */
+.auto-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--green-light); border: 1px solid var(--green);
+  border-radius: 6px; padding: 3px 10px; font-size: 11px; color: #5a8a73; margin-top: 6px;
+}
+.auto-pill.inactive { background: var(--steel-light); border-color: #ddd; color: var(--steel); }
+
+/* Checkboxes */
+.check-list { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid #e8e6e0; background: #fff;
+  cursor: pointer; transition: all 0.2s;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.check-item:hover { border-color: var(--steel); }
+.check-item.checked { border-color: var(--blue); background: var(--blue-light); }
+.check-item.checked.warn { border-color: var(--coral); background: var(--coral-light); }
+.check-item.auto-checked { border-color: var(--green); background: var(--green-light); }
+.check-item.disabled { opacity: 0.5; pointer-events: none; }
+.check-box {
+  width: 22px; height: 22px; min-width: 22px; border-radius: 6px;
+  border: 2px solid var(--steel); display: flex; align-items: center;
+  justify-content: center; transition: all 0.2s; margin-top: 1px;
+}
+.check-item.checked .check-box { background: var(--blue); border-color: var(--blue); }
+.check-item.checked.warn .check-box { background: var(--coral); border-color: var(--coral); }
+.check-item.auto-checked .check-box { background: var(--green); border-color: var(--green); }
+.check-svg { opacity: 0; transform: scale(0.5); transition: all 0.2s; }
+.check-item.checked .check-svg, .check-item.auto-checked .check-svg { opacity: 1; transform: scale(1); }
+.check-text .main { font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--navy); }
+.check-text .sub { font-size: 11.5px; color: var(--steel); margin-top: 2px; line-height: 1.3; display: none; }
+body.doctor-mode .check-text .sub { display: block; }
+.check-text .auto-tag {
+  display: inline-block; font-size: 10px; color: #5a8a73;
+  background: var(--green-light); border: 1px solid var(--green);
+  border-radius: 4px; padding: 0 5px; margin-left: 6px;
+}
+
+/* Metabolic sub-checks */
+.meta-sub-wrap { display: none; margin: 4px 0 0 34px; }
+body.doctor-mode .meta-sub-wrap { display: block; }
+.meta-sub-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.meta-sub-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+  border-radius: 8px; border: 1px solid #e8e6e0; background: #fafaf7;
+  cursor: pointer; font-size: 13px; transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.meta-sub-item:hover { border-color: var(--steel); }
+.meta-sub-item.checked { border-color: var(--blue); background: var(--blue-light); }
+.meta-sub-box {
+  width: 18px; height: 18px; min-width: 18px; border-radius: 5px;
+  border: 2px solid var(--steel); display: flex; align-items: center;
+  justify-content: center; transition: all 0.2s;
+}
+.meta-sub-item.checked .meta-sub-box { background: var(--blue); border-color: var(--blue); }
+.meta-sub-item .check-svg { width: 12px; height: 12px; }
+.meta-counter { font-size: 12px; color: var(--steel); margin-top: 6px; padding-left: 2px; }
+.meta-counter .count { font-weight: 700; }
+.meta-counter .count.met { color: var(--coral); }
+
+/* Section Divider */
+.section-divider {
+  font-size: 13px; font-weight: 700; color: var(--navy);
+  margin: 18px 0 10px; padding-left: 2px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-divider::before {
+  content: ''; width: 3px; height: 14px; border-radius: 2px;
+  background: var(--steel); flex-shrink: 0;
+}
+.section-divider.coral::before { background: var(--coral); }
+
+/* Buttons */
+.btn-row { display: flex; gap: 10px; margin-top: 20px; }
+.btn {
+  flex: 1; padding: 14px 16px; border-radius: 12px;
+  font-size: 15px; font-weight: 700; font-family: var(--font-body);
+  border: none; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--navy); color: var(--beige); flex: 2; }
+.btn-primary:hover { background: #3b5268; }
+.btn-secondary { background: #f0eeea; color: var(--navy); }
+.btn-submit {
+  background: var(--navy); color: var(--beige); flex: 2;
+  box-shadow: 0 4px 16px rgba(44,62,80,0.18); font-size: 16px; padding: 16px;
+}
+
+/* Stepper */
+.stepper { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 24px; }
+.step-dot { width: 10px; height: 10px; border-radius: 50%; background: #ddd; transition: all 0.3s; }
+.step-dot.active { background: var(--navy); transform: scale(1.3); }
+.step-dot.done { background: var(--green); }
+.step-line { width: 40px; height: 2px; background: #ddd; transition: background 0.3s; }
+.step-line.done { background: var(--green); }
+
+/* Profile Summary */
+.profile-summary {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+  padding: 10px 12px; background: var(--beige); border-radius: 8px; border: 1px solid #e8e6e0;
+}
+.profile-tag {
+  font-size: 11.5px; padding: 3px 10px; border-radius: 6px;
+  background: #fff; border: 1px solid #e8e6e0; color: var(--navy);
+}
+
+/* Result */
+.result-badge {
+  text-align: center; padding: 32px 20px; border-radius: var(--radius);
+  margin-bottom: 20px; position: relative; overflow: hidden; animation: slideUp 0.5s ease-out both;
+}
+.result-badge::before {
+  content: ''; position: absolute; inset: 0; border-radius: var(--radius);
+  border: 2.5px solid currentColor; opacity: 0.25;
+}
+.result-badge .rlevel { font-family: var(--font-display); font-size: 32px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 4px; }
+.result-badge .rlevel-en { font-size: 13px; opacity: 0.7; display: none; }
+body.doctor-mode .result-badge .rlevel-en { display: block; }
+.result-badge .rprev { font-size: 13px; margin-top: 8px; opacity: 0.8; }
+
+.metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.metric-box { text-align: center; padding: 16px 12px; border-radius: var(--radius-sm); }
+.metric-box .mlabel { font-size: 11.5px; margin-bottom: 4px; }
+.metric-box .mval { font-size: 30px; font-weight: 900; font-family: var(--font-display); }
+.metric-box .munit { font-size: 11px; opacity: 0.7; }
+
+.status-box {
+  padding: 12px 16px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 500; line-height: 1.5;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.status-box.ok { background: var(--green-light); border: 1.5px solid var(--green); color: #4a7a63; }
+.status-box.warn { background: var(--coral-light); border: 1.5px solid var(--coral); color: #8b3a33; }
+
+.nonhdl-row {
+  margin-top: 14px; padding: 12px 14px; background: var(--beige);
+  border-radius: var(--radius-sm); border: 1px solid #e8e6e0;
+}
+.nonhdl-row .nlabel { font-size: 12px; color: var(--steel); margin-bottom: 3px; }
+.nonhdl-row .nval { font-size: 17px; font-weight: 700; }
+
+.pathway-step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.pathway-step:last-child { margin-bottom: 0; }
+.step-num {
+  min-width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #fff; flex-shrink: 0; margin-top: 1px;
+}
+.step-content .stitle { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+.step-content .sdesc { font-size: 13px; color: #5a6a78; line-height: 1.65; }
+
+.target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.target-cell { background: var(--beige); border-radius: var(--radius-sm); padding: 14px; }
+.target-cell .tlabel { font-size: 11.5px; color: var(--steel); margin-bottom: 3px; }
+.target-cell .tval { font-size: 15px; font-weight: 700; }
+
+.refs { font-size: 12px; color: var(--steel); line-height: 2; display: none; }
+body.doctor-mode .refs { display: block; }
+
+.footer { text-align: center; margin-top: 36px; padding: 20px 0; border-top: 1px solid #e8e6e0; }
+.footer p { font-size: 11px; color: var(--steel); line-height: 1.7; }
+.footer .orgs { display: none; font-size: 10px; color: #ccc; margin-top: 4px; }
+body.doctor-mode .footer .orgs { display: block; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 420px) {
+  .app-wrap { padding: 0 14px 40px; }
+  .card { padding: 18px 16px; }
+  .header h1 { font-size: 22px; }
+  .result-badge .rlevel { font-size: 26px; }
+  .metric-box .mval { font-size: 24px; }
+  .risk-bar-item .rlabel { font-size: 9px; }
+  .risk-bar-item .rval { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="app-wrap">
+  <div class="header">
+    <div class="header-badge">🇹🇼 健康台灣</div>
+    <h1>ASCVD 風險評估</h1>
+    <p class="subtitle">根據 2025 台灣血脂管理臨床路徑共識</p>
+  </div>
+
+  <div class="mode-toggle-wrap">
+    <div class="mode-toggle" onclick="toggleMode()">
+      <span class="label active" id="modeLabelA">一般模式</span>
+      <div class="toggle-track" id="toggleTrack"><div class="toggle-knob"></div></div>
+      <span class="label" id="modeLabelB">醫師模式</span>
+    </div>
+  </div>
+
+  <div class="disclaimer" id="disclaimer">
+    <span class="icon">⚕️</span>
+    <span>本工具僅供健康風險參考，不替代醫師診斷與處方。實際治療請依醫師建議為準。</span>
+  </div>
+
+  <div class="risk-bar" id="riskBar">
+    <div class="risk-bar-item low" data-risk="LOW"><div class="rlabel">低風險</div><div class="rval">&lt;130</div><div class="runit">mg/dL</div></div>
+    <div class="risk-bar-item mod" data-risk="MODERATE"><div class="rlabel">中風險</div><div class="rval">&lt;115</div><div class="runit">mg/dL</div></div>
+    <div class="risk-bar-item high" data-risk="HIGH"><div class="rlabel">高風險</div><div class="rval">&lt;100</div><div class="runit">mg/dL</div></div>
+    <div class="risk-bar-item vhigh" data-risk="VERY_HIGH"><div class="rlabel">非常高</div><div class="rval">&lt;70</div><div class="runit">mg/dL</div></div>
+    <div class="risk-bar-item ext" data-risk="EXTREME"><div class="rlabel">極高</div><div class="rval">&lt;55</div><div class="runit">mg/dL</div></div>
+  </div>
+
+  <div class="stepper" id="stepper">
+    <div class="step-dot active" data-s="0"></div>
+    <div class="step-line" data-s="0"></div>
+    <div class="step-dot" data-s="1"></div>
+    <div class="step-line" data-s="1"></div>
+    <div class="step-dot" data-s="2"></div>
+  </div>
+
+  <!-- STEP 0 -->
+  <div class="card" id="step0">
+    <div class="card-title">
+      <div class="bar" style="background:var(--blue)"></div>
+      <h2>基本資料與血脂指標<span class="en">Demographics &amp; Lipid Profile</span></h2>
+    </div>
+
+    <div style="margin-bottom:6px;font-size:13.5px;font-weight:600;">性別<span style="color:var(--coral);margin-left:2px">*</span></div>
+    <div class="gender-row">
+      <div class="gender-btn selected" id="genderM" onclick="setGender('M')"><span class="gicon">♂</span> 男性</div>
+      <div class="gender-btn" id="genderF" onclick="setGender('F')"><span class="gicon">♀</span> 女性</div>
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span class="name">年齡<span class="req">*</span></span>
+        <div class="slider-value-wrap">
+          <input type="number" class="slider-value-input" id="ageInput" value="55" min="18" max="120" step="1">
+          <span class="slider-unit">歲</span>
+        </div>
+      </div>
+      <div class="range-wrap"><input type="range" class="age-range" id="ageRange" min="18" max="100" value="55" step="1"></div>
+      <div class="range-ticks"><span>18</span><span>35</span><span>55</span><span>75</span><span>100</span></div>
+      <div id="ageAutoPill"></div>
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span class="name">LDL-C<span class="req">*</span></span>
+        <div class="slider-value-wrap">
+          <input type="number" class="slider-value-input" id="ldlInput" value="120" min="20" max="350" step="1">
+          <span class="slider-unit">mg/dL</span>
+        </div>
+      </div>
+      <div class="range-wrap"><input type="range" class="lipid-range" id="ldlRange" min="20" max="350" value="120" step="1"></div>
+      <div class="range-ticks"><span>20</span><span>100</span><span>190</span><span>270</span><span>350</span></div>
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span class="name">HDL-C<span class="opt">（選填，用於計算 Non-HDL-C）</span></span>
+        <div class="slider-value-wrap">
+          <input type="number" class="slider-value-input" id="hdlInput" value="" min="10" max="120" step="1" placeholder="—">
+          <span class="slider-unit">mg/dL</span>
+        </div>
+      </div>
+      <div class="range-wrap"><input type="range" class="lipid-range" id="hdlRange" min="10" max="120" value="50" step="1"></div>
+      <div class="range-ticks"><span>10</span><span>40</span><span>70</span><span>100</span><span>120</span></div>
+    </div>
+
+    <div class="slider-group">
+      <div class="slider-label">
+        <span class="name">總膽固醇 TC<span class="opt">（選填）</span></span>
+        <div class="slider-value-wrap">
+          <input type="number" class="slider-value-input" id="tcInput" value="" min="80" max="500" step="1" placeholder="—">
+          <span class="slider-unit">mg/dL</span>
+        </div>
+      </div>
+      <div class="range-wrap"><input type="range" class="lipid-range" id="tcRange" min="80" max="500" value="200" step="1"></div>
+      <div class="range-ticks"><span>80</span><span>160</span><span>250</span><span>350</span><span>500</span></div>
+    </div>
+
+    <div class="btn-row"><button class="btn btn-primary" onclick="goStep(1)">下一步 →</button></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card" id="step1" style="display:none">
+    <div class="card-title">
+      <div class="bar" style="background:var(--gold)"></div>
+      <h2>風險條件篩檢<span class="en">Risk Screening</span></h2>
+    </div>
+    <div class="profile-summary" id="profileSummary1"></div>
+
+    <div class="section-divider">高風險條件（符合任一即為高風險）</div>
+    <div class="check-list">
+      <label class="check-item" data-id="diabetes" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">糖尿病</div><div class="sub">Diabetes mellitus</div></div></label>
+      <label class="check-item" data-id="ckd" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">慢性腎臟病</div><div class="sub">eGFR &lt;60 mL/min/1.73m² 或 UACR ≥30 mg/g，持續 ≥3 個月</div></div></label>
+      <label class="check-item" data-id="cac400" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">冠狀動脈鈣化分數 CAC ≥ 400</div><div class="sub">Coronary artery calcium score ≥ 400</div></div></label>
+    </div>
+
+    <div class="section-divider">心血管風險因子（勾選所有適用項）</div>
+    <div class="check-list">
+      <label class="check-item" data-id="hypertension" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">高血壓</div><div class="sub">Hypertension</div></div></label>
+
+      <div class="check-item auto-checked disabled" id="ageRiskItem" data-id="age_risk"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main" id="ageRiskLabel">年齡風險<span class="auto-tag">自動判斷</span></div><div class="sub">Male ≥45 or Female ≥55 — auto-determined</div></div></div>
+
+      <label class="check-item" data-id="fam_history" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">早發性冠心病家族史</div><div class="sub">男一等親 ≤55 歲；女一等親 ≤65 歲</div></div></label>
+      <label class="check-item" data-id="low_hdl" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">HDL-C 偏低（男 &lt;40；女 &lt;50 mg/dL）</div><div class="sub">Low HDL-C</div></div></label>
+      <label class="check-item" data-id="smoking" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">抽菸</div><div class="sub">Current smoking</div></div></label>
+
+      <div>
+        <label class="check-item" data-id="metabolic" id="metaItem" onclick="toggleMetabolic(event, this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">代謝症候群<span id="metaAutoTag" class="auto-tag" style="display:none">自動判斷</span></div><div class="sub">Metabolic syndrome (≥3 of 5 criteria)</div></div></label>
+        <div class="meta-sub-wrap" id="metaSubWrap">
+          <div class="meta-sub-list">
+            <div class="meta-sub-item" data-mid="meta_waist" onclick="toggleMetaSub(this)"><div class="meta-sub-box"><svg class="check-svg" width="12" height="12" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>腹部肥胖（男 ≥90cm；女 ≥80cm）</span></div>
+            <div class="meta-sub-item" data-mid="meta_bp" onclick="toggleMetaSub(this)"><div class="meta-sub-box"><svg class="check-svg" width="12" height="12" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>血壓偏高（≥130/85 mmHg 或用藥）</span></div>
+            <div class="meta-sub-item" data-mid="meta_glu" onclick="toggleMetaSub(this)"><div class="meta-sub-box"><svg class="check-svg" width="12" height="12" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>空腹血糖偏高（≥100 mg/dL 或用藥）</span></div>
+            <div class="meta-sub-item" data-mid="meta_tg" onclick="toggleMetaSub(this)"><div class="meta-sub-box"><svg class="check-svg" width="12" height="12" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>空腹 TG 偏高（≥150 mg/dL 或用藥）</span></div>
+            <div class="meta-sub-item" data-mid="meta_hdl" onclick="toggleMetaSub(this)"><div class="meta-sub-box"><svg class="check-svg" width="12" height="12" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>HDL-C 偏低（男 &lt;40；女 &lt;50 mg/dL）</span></div>
+          </div>
+          <div class="meta-counter">已符合 <span class="count" id="metaCount">0</span> / 5 項<span id="metaStatus"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(0)">← 上一步</button>
+      <button class="btn btn-primary" onclick="goStep(2)">下一步 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card" id="step2" style="display:none">
+    <div class="card-title">
+      <div class="bar" style="background:var(--coral)"></div>
+      <h2>ASCVD 病史評估<span class="en">ASCVD History</span></h2>
+    </div>
+    <div class="profile-summary" id="profileSummary2"></div>
+    <p style="font-size:13px;color:var(--steel);margin-bottom:16px;line-height:1.6;">以下為已確診 ASCVD 的臨床條件。勾選符合項目，系統自動判定風險等級。<br>若無任何 ASCVD 病史，可直接點選「評估風險」。</p>
+
+    <div class="section-divider">非常高風險條件</div>
+    <div class="check-list">
+      <label class="check-item warn" data-id="acs_hx" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">急性冠心症病史</div><div class="sub">History of ACS</div></div></label>
+      <label class="check-item warn" data-id="revasc" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">接受血管再通術（PCI 或 CABG）</div><div class="sub">Revascularization</div></div></label>
+      <label class="check-item warn" data-id="stroke_athero" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">缺血性中風 / TIA 合併動脈硬化</div><div class="sub">Ischemic stroke/TIA with atherosclerosis</div></div></label>
+      <label class="check-item warn" data-id="pad_sx" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">周邊動脈疾病</div><div class="sub">PAD (revascularization / ischemia / amputation)</div></div></label>
+      <label class="check-item warn" data-id="img_stenosis" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">影像確認 ≥50% 直徑狹窄</div><div class="sub">≥50% stenosis on angiography / CTA / ultrasound</div></div></label>
+    </div>
+
+    <div class="section-divider coral">極高風險條件（合併以下任一項）</div>
+    <div class="check-list">
+      <label class="check-item warn" data-id="recent_mi" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">一年內曾經歷心肌梗塞</div><div class="sub">MI within 1 year</div></div></label>
+      <label class="check-item warn" data-id="multi_mi" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">≥ 兩次心肌梗塞病史</div><div class="sub">≥2 MI events</div></div></label>
+      <label class="check-item warn" data-id="multi_vessel" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">多支冠狀動脈阻塞</div><div class="sub">Multivessel CAD</div></div></label>
+      <label class="check-item warn" data-id="acs_dm" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">急性冠心症合併糖尿病</div><div class="sub">ACS with diabetes</div></div></label>
+      <label class="check-item warn" data-id="pad_cad" onclick="toggleCheck(this)"><div class="check-box"><svg class="check-svg" width="14" height="14" viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><div class="main">周邊動脈疾病合併冠狀動脈疾病或頸動脈狹窄</div><div class="sub">PAD + CAD or carotid stenosis</div></div></label>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="goStep(1)">← 上一步</button>
+      <button class="btn btn-submit" onclick="evaluate()">🔍 評估風險</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="resultSection" style="display:none">
+    <div class="result-badge" id="resultBadge">
+      <div class="rlevel" id="resLevel"></div>
+      <div class="rlevel-en" id="resLevelEn"></div>
+      <div class="rprev" id="resPrev"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="bar" id="resBar1"></div><h2>LDL-C 治療目標</h2></div>
+      <div class="metric-row">
+        <div class="metric-box" style="background:var(--beige);"><div class="mlabel" style="color:var(--steel);">目前 LDL-C</div><div class="mval" id="resLdlNow" style="color:var(--navy);"></div><div class="munit" style="color:var(--steel);">mg/dL</div></div>
+        <div class="metric-box" id="resTargetBox"><div class="mlabel" id="resTargetLabel">目標 LDL-C</div><div class="mval" id="resLdlTarget"></div><div class="munit">mg/dL</div></div>
+      </div>
+      <div class="status-box" id="resStatus"></div>
+      <div class="nonhdl-row" id="nonhdlRow">
+        <div class="nlabel">Non-HDL-C 次要目標（= 總膽固醇 − HDL-C）</div>
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+          <span class="nval" id="nonhdlTarget"></span>
+          <span id="nonhdlActual" style="font-size:13px;"></span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="bar" id="resBar2"></div><h2>臨床路徑建議</h2></div>
+      <div id="pathwaySteps"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="bar" style="background:var(--steel)"></div><h2>其他管理目標</h2></div>
+      <div class="target-grid">
+        <div class="target-cell"><div class="tlabel">居家血壓</div><div class="tval">&lt;130/80 mmHg</div></div>
+        <div class="target-cell"><div class="tlabel">HbA1c</div><div class="tval">&lt;7%（可個別化）</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="bar" style="background:var(--green)"></div><h2>治療遵從度建議</h2></div>
+      <div style="font-size:13px;color:#5a6a78;line-height:1.7;">
+        ① 治療開始時向患者說明 LDL-C 治療目標<br>
+        ② 應用數位工具提升自我照護（如健保快易通）<br>
+        ③ 提供衛教資訊與互動素材<br>
+        ④ 每次返診重新評估藥物效果與遵從性
+      </div>
+    </div>
+    <div class="card refs">
+      <div class="card-title"><div class="bar" style="background:var(--steel)"></div><h2>參考文獻</h2></div>
+      <div style="font-size:12px;color:var(--steel);line-height:2;">
+        1. Li YH, et al. <em>J Formos Med Assoc</em> 2017;116(4):217-48.<br>
+        2. Chen PS, et al. <em>J Formos Med Assoc</em> 2022;121(8):1363-70.<br>
+        3. Huang PH, et al. <em>J Formos Med Assoc</em> 2022;121(12):2393-407.<br>
+        4. CTT Collaboration. <em>Lancet</em> 2015;385:1397-405.<br>
+        5. Collins R, et al. <em>Lancet</em> 2016;388:2532-61.<br>
+        6. Ueng KC, et al. <em>Acta Cardiol Sin</em> 2023;39(1):4-96.
+      </div>
+    </div>
+    <button class="btn btn-submit" onclick="resetAll()" style="width:100%;">🔄 重新評估</button>
+  </div>
+
+  <div class="footer">
+    <p>資料來源：2025 台灣血脂管理臨床路徑共識<br>李貽恒、石崇良 — 內科學誌 2024;35:426-430</p>
+    <p class="orgs">中華民國心臟學會 等九大醫學會 ✕ 衛生福利部中央健康保險署</p>
+  </div>
+</div>
+
+<script>
+let doctorMode = false, currentStep = 0, gender = 'M';
+const checked = new Set(), metaSubs = new Set();
+
+function setGender(g) {
+  gender = g;
+  document.getElementById('genderM').classList.toggle('selected', g === 'M');
+  document.getElementById('genderF').classList.toggle('selected', g === 'F');
+  updateAgeRisk();
+}
+
+function updateAgeRisk() {
+  const age = parseInt(document.getElementById('ageInput').value) || 0;
+  const isMale = gender === 'M';
+  const meetsAge = (isMale && age >= 45) || (!isMale && age >= 55);
+  const item = document.getElementById('ageRiskItem');
+  const threshold = isMale ? 45 : 55;
+  const gLabel = isMale ? '男' : '女';
+
+  if (meetsAge) {
+    checked.add('age_risk');
+    item.classList.add('auto-checked');
+    item.classList.remove('disabled');
+    item.style.opacity = '1';
+  } else {
+    checked.delete('age_risk');
+    item.classList.remove('auto-checked');
+    item.classList.add('disabled');
+    item.style.opacity = '0.5';
+  }
+
+  document.getElementById('ageRiskLabel').innerHTML =
+    '年齡（' + gLabel + ' ≥' + threshold + ' 歲）— ' +
+    (meetsAge ? '<b>符合</b>' : '未達門檻') +
+    '<span class="auto-tag">自動判斷</span>';
+
+  const pill = document.getElementById('ageAutoPill');
+  pill.innerHTML = meetsAge
+    ? '<div class="auto-pill">✓ 符合年齡風險因子（' + gLabel + ' ≥' + threshold + ' 歲）</div>'
+    : '<div class="auto-pill inactive">未達年齡風險門檻（' + gLabel + ' ≥' + threshold + ' 歲）</div>';
+}
+
+function syncSlider(rangeId, inputId, onChange) {
+  const range = document.getElementById(rangeId);
+  const input = document.getElementById(inputId);
+  range.addEventListener('input', function() { input.value = range.value; input.placeholder = ''; if (onChange) onChange(); });
+  input.addEventListener('input', function() {
+    let v = parseInt(input.value);
+    if (!isNaN(v)) { v = Math.max(+range.min, Math.min(+range.max, v)); range.value = v; }
+    if (onChange) onChange();
+  });
+  input.addEventListener('blur', function() {
+    let v = parseInt(input.value);
+    if (isNaN(v) || v < +range.min) v = +range.min;
+    if (v > +range.max) v = +range.max;
+    input.value = v; range.value = v;
+    if (onChange) onChange();
+  });
+}
+syncSlider('ageRange', 'ageInput', updateAgeRisk);
+syncSlider('ldlRange', 'ldlInput');
+syncSlider('hdlRange', 'hdlInput');
+syncSlider('tcRange', 'tcInput');
+updateAgeRisk();
+
+function toggleCheck(el) {
+  const id = el.dataset.id;
+  if (checked.has(id)) { checked.delete(id); el.classList.remove('checked'); }
+  else { checked.add(id); el.classList.add('checked'); }
+}
+
+function toggleMetabolic(e, el) {
+  if (doctorMode) { e.preventDefault(); e.stopPropagation(); return; }
+  toggleCheck(el || document.getElementById('metaItem'));
+}
+
+function toggleMetaSub(el) {
+  const mid = el.dataset.mid;
+  if (metaSubs.has(mid)) { metaSubs.delete(mid); el.classList.remove('checked'); }
+  else { metaSubs.add(mid); el.classList.add('checked'); }
+  updateMetaCount();
+}
+
+function updateMetaCount() {
+  const count = metaSubs.size;
+  const countEl = document.getElementById('metaCount');
+  const statusEl = document.getElementById('metaStatus');
+  countEl.textContent = count;
+  const met = count >= 3;
+  countEl.classList.toggle('met', met);
+  statusEl.textContent = met ? '　→ 符合代謝症候群' : '';
+  if (doctorMode) {
+    const metaItem = document.getElementById('metaItem');
+    if (met) { checked.add('metabolic'); metaItem.classList.add('checked'); document.getElementById('metaAutoTag').style.display = 'inline-block'; }
+    else { checked.delete('metabolic'); metaItem.classList.remove('checked'); document.getElementById('metaAutoTag').style.display = 'none'; }
+  }
+}
+
+function toggleMode() {
+  doctorMode = !doctorMode;
+  document.body.classList.toggle('doctor-mode', doctorMode);
+  document.getElementById('toggleTrack').classList.toggle('on', doctorMode);
+  document.getElementById('modeLabelA').classList.toggle('active', !doctorMode);
+  document.getElementById('modeLabelB').classList.toggle('active', doctorMode);
+  document.getElementById('disclaimer').style.display = doctorMode ? 'none' : 'flex';
+  updateMetaCount();
+}
+
+function buildProfileSummary() {
+  const age = document.getElementById('ageInput').value;
+  const ldl = document.getElementById('ldlInput').value;
+  const hdl = document.getElementById('hdlInput').value;
+  const tc = document.getElementById('tcInput').value;
+  const g = gender === 'M' ? '男' : '女';
+  let tags = [g + '，' + age + ' 歲', 'LDL-C ' + ldl];
+  if (hdl) tags.push('HDL-C ' + hdl);
+  if (tc) tags.push('TC ' + tc);
+  if (parseInt(ldl) >= 190) tags.push('LDL ≥190');
+  return tags.map(function(t) { return '<span class="profile-tag">' + t + '</span>'; }).join('');
+}
+
+function goStep(s) {
+  document.getElementById('step' + currentStep).style.display = 'none';
+  var el = document.getElementById('step' + s);
+  el.style.display = 'block';
+  el.style.animation = 'none'; el.offsetHeight;
+  el.style.animation = 'slideUp 0.45s ease-out both';
+  currentStep = s;
+  updateStepper();
+  document.getElementById('resultSection').style.display = 'none';
+  document.querySelectorAll('.risk-bar-item').forEach(function(r) { r.classList.remove('active-result'); });
+  if (s >= 1) {
+    var html = buildProfileSummary();
+    document.getElementById('profileSummary1').innerHTML = html;
+    document.getElementById('profileSummary2').innerHTML = html;
+  }
+  updateAgeRisk();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateStepper() {
+  document.querySelectorAll('.step-dot').forEach(function(d) {
+    var si = parseInt(d.dataset.s);
+    d.classList.remove('active', 'done');
+    if (si === currentStep) d.classList.add('active');
+    else if (si < currentStep) d.classList.add('done');
+  });
+  document.querySelectorAll('.step-line').forEach(function(l) {
+    l.classList.toggle('done', parseInt(l.dataset.s) < currentStep);
+  });
+}
+
+var RISKS = {
+  EXTREME:   { label:'極高風險', en:'Extreme Risk',    ldl:55,  nonHdl:85,  color:'var(--coral)', bg:'var(--coral-light)' },
+  VERY_HIGH: { label:'非常高風險', en:'Very High Risk', ldl:70,  nonHdl:100, color:'var(--coral)', bg:'var(--coral-light)' },
+  HIGH:      { label:'高風險',   en:'High Risk',       ldl:100, nonHdl:130, color:'var(--gold)',  bg:'var(--gold-light)' },
+  MODERATE:  { label:'中風險',   en:'Moderate Risk',   ldl:115, nonHdl:145, color:'var(--blue)',  bg:'var(--blue-light)' },
+  LOW:       { label:'低風險',   en:'Low Risk',        ldl:130, nonHdl:160, color:'var(--green)', bg:'var(--green-light)' },
+};
+
+function classify() {
+  var ldl = parseInt(document.getElementById('ldlInput').value);
+  var vhighIds = ['acs_hx','revasc','stroke_athero','pad_sx','img_stenosis'];
+  var extIds = ['recent_mi','multi_mi','multi_vessel','acs_dm','pad_cad'];
+  var hasVH = vhighIds.some(function(id) { return checked.has(id); });
+  var hasExt = extIds.some(function(id) { return checked.has(id); });
+  var hasAscvd = hasVH || hasExt;
+  if (hasAscvd && hasExt) return 'EXTREME';
+  if (hasAscvd) return 'VERY_HIGH';
+  if (checked.has('diabetes') || checked.has('ckd') || ldl >= 190 || checked.has('cac400')) return 'HIGH';
+  var cvIds = ['hypertension','age_risk','fam_history','low_hdl','smoking','metabolic'];
+  var cvCount = cvIds.filter(function(id) { return checked.has(id); }).length;
+  if (cvCount >= 2) return 'MODERATE';
+  return 'LOW';
+}
+
+function getPathway(riskKey) {
+  var isSecondary = riskKey === 'EXTREME' || riskKey === 'VERY_HIGH';
+  if (isSecondary) return { prev:'次級預防 Secondary Prevention', steps:[
+    { t:'起始治療', d:'依據基線 LDL-C、用藥史和臨床狀況，給予中至高強度 statin 或合併 ezetimibe，同時進行生活型態改變。急性病人入院後 24 小時內應完成血脂檢驗。' },
+    { t:'追蹤評估', d:'起始治療後第 6～8 週檢測血脂指標，評估是否達標。' },
+    { t:'未達標處置', d:'檢視服藥狀況，調整至高強度 statin 或最大耐受劑量；同時考慮合併 non-statin 治療（ezetimibe、PCSK9 抑制劑 [單株抗體/siRNA]、ATP citrate lyase 抑制劑）。更動治療後 1～3 個月內再次追蹤。' },
+    { t:'長期監測', d:'達標後每 6 個月追蹤完整血脂指標，確認持續達標。同時監測肝功能（起始治療及劑量增加後 3 個月內）。' }
+  ]};
+  if (riskKey === 'HIGH') return { prev:'初級預防 Primary Prevention', steps:[
+    { t:'起始治療', d:'依據基線 LDL-C 和臨床狀況，給予中至高強度 statin 或合併 ezetimibe；同時進行生活型態改變。有嚴重高膽固醇血症時，應依台灣 FH 診斷標準篩檢。' },
+    { t:'追蹤評估', d:'起始治療後第 6～8 週檢測血脂指標，評估是否達標。' },
+    { t:'未達標處置', d:'可考慮使用高強度 statin 或最大耐受劑量，或同時合併 non-statin 治療（ezetimibe、PCSK9 單株抗體、siRNA、ATP citrate lyase 抑制劑）。更動治療後 1～3 個月追蹤。' },
+    { t:'長期監測', d:'達標後每 6 個月追蹤完整血脂指標。' }
+  ]};
+  return { prev:'初級預防 Primary Prevention', steps:[
+    { t:'起始治療', d:'先進行 3～6 個月的生活型態改變（健康飲食、定期運動、戒菸、控制體重），並處置心血管風險因子。血壓 <130/80 mmHg；HbA1c <7%（可個別化考量）。' },
+    { t:'追蹤評估', d:'3～6 個月後檢測血脂指標，評估是否達標。' },
+    { t:'未達標處置', d:'可考慮給予中強度 statin。治療 6～8 週後追蹤；若仍未達標，可使用高強度 statin 或最大耐受劑量，或合併 non-statin 治療。' },
+    { t:'長期監測', d:'達標後每 6～12 個月追蹤血脂指標（可依臨床狀況調整）。' }
+  ]};
+}
+
+function evaluate() {
+  updateAgeRisk();
+  var riskKey = classify();
+  var risk = RISKS[riskKey];
+  var ldl = parseInt(document.getElementById('ldlInput').value);
+  var hdl = parseInt(document.getElementById('hdlInput').value) || null;
+  var tc = parseInt(document.getElementById('tcInput').value) || null;
+  var pathway = getPathway(riskKey);
+  var atTarget = ldl < risk.ldl;
+
+  document.getElementById('step' + currentStep).style.display = 'none';
+  document.getElementById('stepper').style.display = 'none';
+  var rs = document.getElementById('resultSection');
+  rs.style.display = 'block'; rs.style.animation = 'slideUp 0.5s ease-out both';
+
+  document.querySelectorAll('.risk-bar-item').forEach(function(r) {
+    r.classList.remove('active-result');
+    if (r.dataset.risk === riskKey) r.classList.add('active-result');
+  });
+
+  var badge = document.getElementById('resultBadge');
+  badge.style.background = risk.bg; badge.style.color = risk.color;
+  document.getElementById('resLevel').textContent = risk.label;
+  document.getElementById('resLevelEn').textContent = risk.en;
+  document.getElementById('resPrev').textContent = pathway.prev;
+  document.getElementById('resBar1').style.background = risk.color;
+  document.getElementById('resBar2').style.background = risk.color;
+  document.getElementById('resLdlNow').textContent = ldl;
+  document.getElementById('resLdlTarget').textContent = '<' + risk.ldl;
+  var tbox = document.getElementById('resTargetBox');
+  tbox.style.background = risk.bg; tbox.style.color = risk.color;
+  document.getElementById('resTargetLabel').style.color = risk.color;
+
+  var status = document.getElementById('resStatus');
+  if (atTarget) {
+    status.className = 'status-box ok';
+    status.innerHTML = '<span>✅</span><span>目前 LDL-C 已達治療目標，請維持治療並定期追蹤。</span>';
+  } else {
+    status.className = 'status-box warn';
+    status.innerHTML = '<span>⚠️</span><span>目前 LDL-C 距離目標尚差 <b>' + (ldl - risk.ldl) + ' mg/dL</b>，需積極介入治療。</span>';
+  }
+
+  document.getElementById('nonhdlTarget').textContent = '<' + risk.nonHdl + ' mg/dL';
+  if (tc && hdl) {
+    var nonHdl = tc - hdl;
+    var ok2 = nonHdl < risk.nonHdl;
+    document.getElementById('nonhdlActual').innerHTML =
+      '（目前 ' + nonHdl + ' mg/dL ' +
+      (ok2 ? '<span style="color:#5a8a73">✓ 達標</span>' : '<span style="color:var(--coral)">✗ 未達標</span>') + '）';
+  } else {
+    document.getElementById('nonhdlActual').innerHTML =
+      '<span style="color:var(--steel);font-size:12px;">填寫 HDL-C 與總膽固醇可計算實際值</span>';
+  }
+
+  var container = document.getElementById('pathwaySteps');
+  container.innerHTML = '';
+  pathway.steps.forEach(function(s, i) {
+    container.innerHTML +=
+      '<div class="pathway-step"><div class="step-num" style="background:' + risk.color + '">' + (i+1) + '</div>' +
+      '<div class="step-content"><div class="stitle">' + s.t + '</div><div class="sdesc">' + s.d + '</div></div></div>';
+  });
+
+  setTimeout(function() {
+    document.getElementById('resultBadge').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function resetAll() {
+  document.getElementById('resultSection').style.display = 'none';
+  document.getElementById('stepper').style.display = 'flex';
+  checked.clear(); metaSubs.clear();
+  document.querySelectorAll('.check-item').forEach(function(el) { el.classList.remove('checked'); });
+  document.querySelectorAll('.meta-sub-item').forEach(function(el) { el.classList.remove('checked'); });
+  document.getElementById('metaAutoTag').style.display = 'none';
+  document.getElementById('metaCount').textContent = '0';
+  document.getElementById('metaCount').classList.remove('met');
+  document.getElementById('metaStatus').textContent = '';
+  document.getElementById('ldlInput').value = 120; document.getElementById('ldlRange').value = 120;
+  document.getElementById('hdlInput').value = ''; document.getElementById('hdlInput').placeholder = '—';
+  document.getElementById('hdlRange').value = 50;
+  document.getElementById('tcInput').value = ''; document.getElementById('tcInput').placeholder = '—';
+  document.getElementById('tcRange').value = 200;
+  document.getElementById('ageInput').value = 55; document.getElementById('ageRange').value = 55;
+  gender = 'M'; setGender('M');
+  document.querySelectorAll('.risk-bar-item').forEach(function(r) { r.classList.remove('active-result'); });
+  goStep(0);
+}
+</script>
+</body>
+</html>
